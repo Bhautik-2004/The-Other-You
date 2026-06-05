@@ -1,0 +1,1716 @@
+/* ============================================================
+   THE OTHER YOU · stylesheet
+   dark editorial brutalist · two fonts only
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Fragment+Mono&display=swap');
+
+/* ---------- tokens ---------- */
+:root {
+  --ink: #0B0B0C;
+  --ink-2: #131314;
+  --paper: #EDEAE0;
+  --paper-dim: #C9C5BA;
+  --red: #E84A1F;
+  --cyan: #3EC1C9;
+  --muted: #6A6A65;
+  --line: #2A2A28;
+
+  --serif: 'Fraunces', Georgia, serif;
+  --mono: 'Fragment Mono', 'Courier New', monospace;
+}
+
+/* ============================================================
+   1.  GLOBAL FONT RESET — TWO FONTS ONLY
+   ============================================================ */
+
+* {
+  font-family: var(--mono);
+}
+
+.serif, .brand, .tagline, .helper, .section-label .lbl,
+.card-body, .advisor-card .name, .advisor-card.placeholder,
+.traits-reveal em, .result-card .card-label .who,
+input::placeholder, textarea::placeholder,
+.advisor-card .body {
+  font-family: var(--serif);
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--paper);
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+::selection { background: var(--paper); color: var(--ink); }
+
+/* ============================================================
+   2.  GRADIO CONTAINER + THEME VARIABLE OVERRIDES
+   ============================================================ */
+
+.gradio-container, .gradio-container-6-15-2 {
+  max-width: 1280px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 48px 56px 80px !important;
+  background: var(--ink) !important;
+  background-color: var(--ink) !important;
+  background-image: none !important;
+  font-family: var(--mono) !important;
+  color: var(--paper) !important;
+  min-height: 100vh !important;
+  position: relative !important;
+
+  --body-background-fill: var(--ink) !important;
+  --background-fill-primary: transparent !important;
+  --background-fill-secondary: var(--ink-2) !important;
+  --panel-background-fill: transparent !important;
+  --block-background-fill: transparent !important;
+  --block-border-color: transparent !important;
+  --block-border-width: 1px !important;
+  --block-shadow: none !important;
+  --block-radius: 0 !important;
+  --border-color-primary: var(--line) !important;
+  --border-color-accent: var(--red) !important;
+  --input-background-fill: transparent !important;
+  --input-border-color: var(--line) !important;
+  --input-border-color-focus: var(--paper) !important;
+  --input-shadow: none !important;
+  --input-shadow-focus: none !important;
+  --input-radius: 0 !important;
+  --button-secondary-background-fill: transparent !important;
+  --button-secondary-background-fill-hover: var(--paper) !important;
+  --button-secondary-border-color: var(--line) !important;
+  --button-secondary-border-color-hover: var(--paper) !important;
+  --button-secondary-text-color: var(--paper) !important;
+  --button-primary-background-fill: var(--red) !important;
+  --button-primary-background-fill-hover: var(--paper) !important;
+  --button-primary-text-color: var(--ink) !important;
+  --button-primary-border-color: var(--red) !important;
+  --button-cancel-background-fill: transparent !important;
+  --button-cancel-background-fill-hover: var(--ink-2) !important;
+  --button-cancel-border-color: var(--line) !important;
+  --button-cancel-text-color: var(--paper) !important;
+  --checkbox-background-color: transparent !important;
+  --checkbox-background-color-selected: var(--paper) !important;
+  --checkbox-border-color: var(--line) !important;
+  --checkbox-border-color-selected: var(--paper) !important;
+  --checkbox-label-text-color: var(--paper) !important;
+  --checkbox-label-text-color-selected: var(--paper) !important;
+  --body-text-color: var(--paper) !important;
+  --body-text-color-subdued: var(--muted) !important;
+  --block-label-text-color: var(--muted) !important;
+  --block-label-background-fill: transparent !important;
+  --block-label-border-color: transparent !important;
+  --block-title-text-color: var(--paper) !important;
+  --block-title-background-fill: transparent !important;
+  --table-even-background-fill: transparent !important;
+  --table-odd-background-fill: var(--ink-2) !important;
+  --table-row-focus: var(--ink-2) !important;
+  --table-border-color: var(--line) !important;
+  --table-text-color: var(--paper) !important;
+  --code-background-fill: var(--ink-2) !important;
+  --code-text-color: var(--paper) !important;
+  --error-text-color: var(--red) !important;
+  --color-accent: var(--red) !important;
+  --color-accent-soft: var(--ink-2) !important;
+  --link-text-color: var(--red) !important;
+  --link-text-color-hover: var(--paper) !important;
+}
+
+/* kill gradio's default footer */
+footer, .footer-meta, .gradio-container > footer, .built-with, .api-docs, .settings-panel,
+[class*="footer"], [class*="Footer"], [class*="BuiltWith"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* kill the BaseForm dark gray box around every form field */
+[class*="BaseForm"], [class*="base-form"], form, .form {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+html, body, gradio-app, .dark {
+  background: var(--ink) !important;
+  background-color: var(--ink) !important;
+  background-image: none !important;
+  color: var(--paper) !important;
+}
+
+.group, .gr-group, .gr-row, .gr-form, .gr-panel,
+.block, .wrap, .container, .gap, .form {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ============================================================
+   3.  RESET ALL GRADIO BLOCKS
+   ============================================================ */
+
+.block, .block-padded, [class*="block-"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+}
+
+.row, .gr-row, .gr-form-row, .gr-row-gap {
+  gap: 0 !important;
+}
+
+.gr-form, .gr-input-label, label.block, .block-label,
+.gr-form-info, .gr-info, .container > .gap {
+  display: none !important;
+}
+
+[class*="gr-"] {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[class*="gr-"]:not(input):not(textarea):not(select):not(button) {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ============================================================
+   3b.  MODE PANELS (debate + mirror groups)
+   Both are rendered visible=True so JS can toggle them.
+   CSS hides .mirror-panel by default. JS overrides on click.
+   ============================================================ */
+
+.mirror-panel {
+  display: none !important;
+}
+.debate-panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* ============================================================
+   4.  TOP BAR (Row holding the brand HTML block on the left
+   and a nested .ms-nav Row on the right containing real gr.Buttons)
+   ============================================================ */
+
+.gradio-container .topbar-row {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 0 0 20px 0 !important;
+  margin: 0 0 32px 0 !important;
+  gap: 24px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* the brand HTML block — make it fill the left side, no Gradio wrapper chrome */
+.gradio-container .topbar-row > .block:has(.topbar-left) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--paper);
+  margin: 0;
+  padding: 0;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30, 'wght' 320;
+}
+.brand .dot { color: var(--red); }
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 10px 0 0 0;
+  padding: 0;
+  font-variation-settings: 'opsz' 14, 'SOFT' 50;
+}
+
+/* ============================================================
+   5.  MODE SWITCH (real gr.Buttons inside .ms-nav Row)
+   The nested Row is scale=0 so it only takes the width of its
+   content. Each button is a real gr.Button styled to look like
+   a serif italic nav option.
+   ============================================================ */
+
+.gradio-container .ms-nav {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 28px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 4px 0 !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+.gradio-container .ms-nav > .block {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+/* the actual gr.Buttons — serif italic, paper underline on active */
+.gradio-container button.ms-opt {
+  font-family: var(--serif) !important;
+  font-style: italic !important;
+  font-size: 20px !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 0 0 4px 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+  text-transform: lowercase !important;
+  letter-spacing: 0 !important;
+  font-variation-settings: 'opsz' 24 !important;
+  font-weight: 400 !important;
+  transition: color 200ms ease, border-color 200ms ease, font-style 200ms ease;
+  outline: none;
+  box-shadow: none;
+  display: inline-block !important;
+  text-align: left;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  visibility: visible !important;
+}
+.gradio-container button.ms-opt:hover { color: var(--paper-dim) !important; }
+.gradio-container button.ms-opt.active {
+  color: var(--paper) !important;
+  font-style: normal !important;
+  border-bottom-color: var(--paper) !important;
+}
+
+/* ============================================================
+   6.  SECTION LABELS
+   ============================================================ */
+
+.section-label {
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 32px 0 10px 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  box-sizing: border-box !important;
+  flex: 0 0 100% !important;
+}
+.section-label::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 1px;
+  background: var(--line);
+}
+.section-label .num { color: var(--paper-dim); }
+.section-label .lbl { color: var(--paper-dim); }
+
+.gradio-container .block:has(> .section-label),
+.gradio-container .block:has(> .helper),
+.gradio-container .block:has(> .hairline),
+.gradio-container .block:has(> .footer) {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+}
+
+.helper {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: -4px 0 10px 0;
+  padding: 0;
+  font-variation-settings: 'opsz' 14, 'SOFT' 50;
+}
+
+.group-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px 0;
+  padding: 0;
+}
+
+/* ============================================================
+   7.  GRID ROWS (the 2-column layouts)
+   ============================================================ */
+
+.gradio-container .voices-row,
+.gradio-container .results-row,
+.gradio-container .controls-row,
+.gradio-container .msg-row,
+.gradio-container .persona-row,
+.gradio-container .slider-row,
+.gradio-container .advanced-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 32px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 8px 0 !important;
+  align-items: stretch !important;
+}
+
+.gradio-container .voices-row > .block,
+.gradio-container .results-row > .block,
+.gradio-container .controls-row > .block,
+.gradio-container .msg-row > .block,
+.gradio-container .persona-row > .block,
+.gradio-container .slider-row > .block {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.gradio-container .debate-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+
+.gradio-container .debate-topic {
+  width: 100% !important;
+}
+
+.gradio-container .debate-topic textarea {
+  min-height: 126px !important;
+}
+
+.gradio-container .persona-row {
+  gap: 24px !important;
+}
+
+.gradio-container .persona-col {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+}
+
+.gradio-container .advanced-stack {
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+.gradio-container .advanced-stack > .block {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.gradio-container .judge-toggle {
+  margin-top: 10px !important;
+}
+
+/* voice accordions (5 sliders per column) */
+.gradio-container .voices-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 32px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: flex-start !important;
+}
+
+.gradio-container .voices-grid > .voices-col {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.gradio-container .voices-col > .block {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* mirror split: alter-ego (7fr) + advisor (3fr) */
+.gradio-container .mirror-split {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 32px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 24px 0 0 0 !important;
+  align-items: flex-start !important;
+}
+.gradio-container .mirror-split > .block {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+/* ============================================================
+   8.  INPUTS — UNDERLINE ONLY
+   ============================================================ */
+
+input[type="text"], input[type="number"], textarea, select,
+.gr-textbox input, .gr-textbox textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 6px 0;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  box-shadow: none;
+  outline: none;
+  caret-color: var(--paper);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus,
+.gr-textbox input:focus, .gr-textbox textarea:focus {
+  border-bottom-color: var(--paper);
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted) !important;
+  font-style: italic !important;
+  font-family: var(--serif) !important;
+  font-variation-settings: 'opsz' 14, 'SOFT' 60;
+  font-size: 15px !important;
+  opacity: 1 !important;
+}
+
+textarea {
+  min-height: 120px !important;
+  resize: vertical;
+  line-height: 1.6;
+  padding: 8px 0;
+}
+
+.line-input textarea { min-height: 0 !important; }
+.line-input.block textarea { min-height: 120px !important; }
+
+/* ============================================================
+   9.  DROPDOWN
+   ============================================================ */
+
+.gr-dropdown {
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 200ms ease;
+  padding: 0;
+  margin: 0;
+}
+.gr-dropdown:focus-within, .gr-dropdown:hover {
+  border-bottom-color: var(--paper);
+}
+.gr-dropdown input, .gr-dropdown .single-select,
+.gr-dropdown .selected-item, .gr-dropdown .container {
+  font-family: var(--mono) !important;
+  font-size: 15px !important;
+  color: var(--paper) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 0 !important;
+  margin: 0 !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0 !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+}
+.gr-dropdown .arrow, .gr-dropdown .dropdown-arrow, .gr-dropdown svg {
+  fill: var(--muted) !important;
+  color: var(--muted) !important;
+  width: 9px !important;
+  height: 9px !important;
+  opacity: 1 !important;
+}
+
+/* ---- Gradio 6 dropdown popup (svelte-scoped classes from bundled JS/CSS) ---- */
+
+/* popup container: <ul class="options svelte-1ou0lab" role="listbox"> */
+.options.svelte-1ou0lab,
+[role="listbox"].svelte-1ou0lab,
+[role="listbox"][class*="options"] {
+  background: var(--ink-2) !important;
+  background-color: var(--ink-2) !important;
+  --background-fill-primary: var(--ink-2) !important;
+  --background-fill-secondary: var(--line) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  z-index: 1000 !important;
+}
+
+/* individual items: <li class="item svelte-1ou0lab" role="option"> */
+.item.svelte-1ou0lab,
+[role="option"].svelte-1ou0lab,
+[role="option"][class*="item"] {
+  font-family: var(--mono) !important;
+  font-size: 14px !important;
+  color: var(--paper) !important;
+  background: var(--ink-2) !important;
+  background-color: var(--ink-2) !important;
+  padding: 8px 14px !important;
+  margin: 0 !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0 !important;
+  cursor: pointer !important;
+  border: none !important;
+  display: flex !important;
+}
+
+/* hover state — bundled CSS uses var(--background-fill-secondary) */
+.item.svelte-1ou0lab:hover,
+.item.svelte-1ou0lab.active,
+[role="option"].svelte-1ou0lab:hover,
+[role="option"][class*="item"]:hover {
+  background: var(--line) !important;
+  background-color: var(--line) !important;
+  --background-fill-secondary: var(--line) !important;
+  color: var(--paper) !important;
+}
+
+/* selected / active item */
+.item.svelte-1ou0lab.active,
+.item.svelte-1ou0lab[aria-selected="true"],
+[role="option"].svelte-1ou0lab.active,
+[role="option"][aria-selected="true"] {
+  background: var(--ink) !important;
+  background-color: var(--ink) !important;
+  color: var(--red) !important;
+}
+
+/* inner text span */
+.inner-item.svelte-1ou0lab,
+[class*="inner-item"][class*="svelte"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--paper) !important;
+}
+
+/* force every descendant of the popup to have solid ink-2 bg */
+.options.svelte-1ou0lab *,
+[role="listbox"].svelte-1ou0lab *,
+[role="listbox"][class*="options"] * {
+  background-color: var(--ink-2) !important;
+  color: var(--paper) !important;
+}
+
+/* then re-assert hover bg on the <li> itself */
+.options.svelte-1ou0lab li:hover,
+.options.svelte-1ou0lab [role="option"]:hover {
+  background: var(--line) !important;
+  background-color: var(--line) !important;
+}
+
+/* ---- Gradio 6 dropdown input wrapper (svelte-1xfsv4t) ---- */
+.wrap.svelte-1xfsv4t,
+[class*="wrap"][class*="svelte-1xfsv4t"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.wrap.svelte-1xfsv4t:focus-within,
+[class*="wrap"][class*="svelte-1xfsv4t"]:focus-within {
+  border-bottom-color: var(--paper) !important;
+  box-shadow: none !important;
+}
+
+/* selected token inside the trigger */
+.token.svelte-1xfsv4t,
+[class*="token"][class*="svelte-1xfsv4t"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--paper) !important;
+  font-family: var(--mono) !important;
+  font-size: 15px !important;
+  padding: 6px 0 !important;
+  text-transform: lowercase !important;
+  border-radius: 0 !important;
+}
+
+/* remove-button on multi-select tokens */
+.token-remove.svelte-1xfsv4t,
+[class*="token-remove"][class*="svelte-1xfsv4t"] {
+  fill: var(--muted) !important;
+  color: var(--muted) !important;
+}
+
+/* icon wrapper inside trigger */
+.icon-wrap.svelte-1xfsv4t,
+[class*="icon-wrap"][class*="svelte-1xfsv4t"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--muted) !important;
+}
+
+/* ============================================================
+   10.  SLIDER
+   ============================================================ */
+
+.gr-slider, .gr-slider .container, .gr-slider .wrap, .gr-slider .input-container {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* main slider row: label on left, value+input on right */
+.gr-slider .label-wrap, .gr-slider .label-container {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  margin: 0 !important;
+  padding: 0 0 2px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  gap: 8px !important;
+}
+
+/* slider label (left side) */
+.gr-slider .label-text, .gr-slider > label, .gr-slider .label-wrap > span:first-child {
+  font-family: var(--mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* value display (right side) */
+.gr-slider .value, .gr-slider .number {
+  font-family: var(--mono) !important;
+  font-size: 11px !important;
+  color: var(--paper-dim) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: right !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+/* the range track */
+input[type="range"], .gr-slider input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 2px 0 4px 0 !important;
+  border: none !important;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px !important;
+  background: var(--muted) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 9px !important;
+  width: 9px !important;
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin-top: -4px !important;
+  cursor: pointer !important;
+}
+input[type="range"]::-moz-range-track {
+  height: 1px !important;
+  background: var(--muted) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 9px !important;
+  width: 9px !important;
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+}
+
+/* hide the tick marks AND the min/max endpoint labels (the "0" and "10" floats) */
+.gr-slider .tick-container, .gr-slider .tick, .gr-slider .ticks,
+.gr-slider [class*="tick"], .gr-slider [class*="min"], .gr-slider [class*="max"] {
+  display: none !important;
+}
+
+/* hide the number-input spinners AND the entire number input area (we use the .value label instead) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button,
+.gr-slider input[type="number"]::-webkit-outer-spin-button,
+.gr-slider input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0 !important;
+  display: none !important;
+}
+input[type="number"], .gr-slider input[type="number"] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--paper) !important;
+  font-family: var(--mono) !important;
+  font-size: 11px !important;
+  text-align: right !important;
+  width: 32px !important;
+  min-width: 0 !important;
+  padding: 0 0 1px 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   11.  CHECKBOX
+   ============================================================ */
+
+.gr-checkbox, .gr-checkbox .container, .gr-checkbox .wrap {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 8px 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.gr-checkbox input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: transparent !important;
+  border: 1px solid var(--muted) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  flex: 0 0 12px !important;
+  padding: 0 !important;
+}
+.gr-checkbox input[type="checkbox"]:checked {
+  background: var(--paper) !important;
+  border-color: var(--paper) !important;
+}
+.gr-checkbox input[type="checkbox"]:checked::after {
+  content: "x";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  font-size: 10px;
+  color: var(--ink);
+  font-family: var(--mono);
+  line-height: 1;
+}
+.gr-checkbox label, .gr-checkbox span {
+  font-family: var(--mono) !important;
+  font-size: 13px !important;
+  color: var(--paper) !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ============================================================
+   12.  BUTTONS
+   ============================================================ */
+
+button, .gr-button {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  border-radius: 0;
+  padding: 14px 20px;
+  margin: 0;
+  cursor: pointer;
+  transition: all 200ms ease;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  font-weight: 400;
+  box-shadow: none;
+  outline: none;
+}
+button:hover, .gr-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+/* PRIMARY BUTTONS (DEBATE, MEET THE OTHER YOU) — full width.
+   In Gradio 6, elem_id is applied directly to the <button>. */
+#debate-btn, #mirror-btn,
+.gradio-container #debate-btn,
+.gradio-container #mirror-btn {
+  background: var(--red) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--red) !important;
+  border-radius: 0 !important;
+  font-family: var(--mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.35em !important;
+  text-transform: uppercase !important;
+  padding: 18px 36px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: block !important;
+  align-self: stretch !important;
+  flex: 0 0 100% !important;
+  margin: 24px 0 0 0 !important;
+  font-weight: 500 !important;
+  transition: all 200ms ease !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#debate-btn:hover, #mirror-btn:hover,
+.gradio-container #debate-btn:hover,
+.gradio-container #mirror-btn:hover {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--paper) !important;
+}
+
+body[data-mode="mirror"] #debate-btn,
+body[data-mode="mirror"] #mirror-btn {
+  background: var(--cyan) !important;
+  color: var(--ink) !important;
+  border-color: var(--cyan) !important;
+}
+body[data-mode="mirror"] #debate-btn:hover,
+body[data-mode="mirror"] #mirror-btn:hover {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--paper) !important;
+}
+
+/* ============================================================
+    12b.  MIRROR MODE THEME OVERRIDES
+    When body[data-mode="mirror"] is set by JS, swap the
+    accent colour from --red to --cyan across the chrome.
+    ============================================================ */
+
+/* 1. Gradio CSS variables inside the container */
+body[data-mode="mirror"] .gradio-container,
+body[data-mode="mirror"] .gradio-container-6-15-2 {
+  --border-color-accent: var(--cyan) !important;
+  --button-primary-background-fill: var(--cyan) !important;
+  --button-primary-background-fill-hover: var(--paper) !important;
+  --button-primary-border-color: var(--cyan) !important;
+  --button-primary-text-color: var(--ink) !important;
+  --color-accent: var(--cyan) !important;
+  --color-accent-soft: rgba(62, 193, 201, 0.08) !important;
+  --link-text-color: var(--cyan) !important;
+  --error-text-color: var(--cyan) !important;
+}
+
+/* 2. Brand dot */
+body[data-mode="mirror"] .brand .dot { color: var(--cyan) !important; }
+
+/* 3. Active tab — override the red rule with higher specificity */
+html body[data-mode="mirror"] .gradio-container [role="tab"][aria-selected="true"] {
+  color: var(--paper) !important;
+  border-color: var(--cyan) !important;
+  background: rgba(62, 193, 201, 0.08) !important;
+}
+
+/* 4. Primary buttons (#debate-btn / #mirror-btn) */
+html body[data-mode="mirror"] #debate-btn,
+html body[data-mode="mirror"] #mirror-btn {
+  background: var(--cyan) !important;
+  background-color: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+  color: var(--ink) !important;
+}
+html body[data-mode="mirror"] #debate-btn:hover,
+html body[data-mode="mirror"] #mirror-btn:hover {
+  background: var(--paper) !important;
+  background-color: var(--paper) !important;
+  border-color: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* 5. Dropdown selected item text */
+body[data-mode="mirror"] .item.svelte-1ou0lab.active,
+body[data-mode="mirror"] .item.svelte-1ou0lab[aria-selected="true"],
+body[data-mode="mirror"] [role="option"].svelte-1ou0lab.active,
+body[data-mode="mirror"] [role="option"][aria-selected="true"] {
+  color: var(--cyan) !important;
+}
+
+/* 6. Selection highlight */
+body[data-mode="mirror"] ::selection {
+  background: var(--cyan) !important;
+  color: var(--ink) !important;
+}
+
+/* SECONDARY BUTTONS (clear, send) — full width by default */
+button.secondary, .gr-button-secondary {
+  font-size: 10px !important;
+  letter-spacing: 0.28em !important;
+  padding: 12px 20px !important;
+}
+
+/* clear-btn (applied directly to the <button>) — full width */
+.clear-btn, .gradio-container button.clear-btn {
+  background: transparent !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  font-family: var(--mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  padding: 12px 20px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: block !important;
+  align-self: stretch !important;
+  flex: 0 0 100% !important;
+  margin: 8px 0 0 0 !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: all 200ms ease !important;
+}
+.clear-btn:hover, .gradio-container button.clear-btn:hover {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--paper) !important;
+}
+
+/* send button next to msg input — small inline, not full width */
+.gradio-container .msg-row button.secondary,
+.gradio-container .msg-row .gr-button,
+.gradio-container .msg-row button {
+  width: auto !important;
+  min-width: 64px !important;
+  max-width: max-content !important;
+  padding: 10px 16px !important;
+  display: inline-block !important;
+  align-self: flex-end !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* ============================================================
+   13.  RESULT CARDS
+   ============================================================ */
+
+.debate-transcript {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 26px !important;
+  width: 100% !important;
+  margin: 28px 0 24px 0 !important;
+}
+
+.debate-transcript.empty {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.debate-round {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  border-top: 1px solid var(--line) !important;
+  padding-top: 14px !important;
+}
+
+.debate-round-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.debate-round-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+  width: 100% !important;
+}
+
+.debate-turn {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  border-left: 1px solid var(--red) !important;
+  padding: 2px 0 2px 22px !important;
+  background: transparent !important;
+}
+
+.debate-turn.against {
+  border-left-color: var(--muted) !important;
+}
+
+.debate-turn-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 18px !important;
+  min-width: 0 !important;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+
+.debate-turn-head em {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.debate-turn.for .debate-turn-head em {
+  color: var(--paper-dim);
+}
+
+.debate-turn-body {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--paper);
+  font-variation-settings: 'opsz' 18;
+  font-weight: 350;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.result-card {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--red) !important;
+  padding: 4px 0 4px 24px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.result-card.against { border-left-color: var(--muted) !important; }
+.result-card.mirror  { border-left-color: var(--cyan) !important; }
+
+.card-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  background: transparent;
+  border: none;
+}
+.card-label .who { color: var(--paper-dim); font-style: italic; font-family: var(--serif); font-size: 12px; text-transform: lowercase; letter-spacing: 0; font-variation-settings: 'opsz' 14, 'SOFT' 50; }
+.card-label .who.against { color: var(--muted); }
+.card-label .who.mirror  { color: var(--cyan); }
+
+.card-body {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--paper);
+  font-variation-settings: 'opsz' 18;
+  font-weight: 350;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+}
+.card-body.placeholder {
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 14, 'SOFT' 50;
+}
+
+/* ============================================================
+   14.  ADVISOR STICKY NOTE
+   ============================================================ */
+
+.advisor-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.advisor-card {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 22px 20px;
+  margin: 0;
+  transform: rotate(-1deg);
+  font-family: var(--mono);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: none;
+  width: 100%;
+  box-shadow: none;
+}
+.advisor-card .name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  font-variation-settings: 'opsz' 24, 'SOFT' 50;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0 0 8px 0;
+  margin: 0;
+  background: transparent;
+}
+.advisor-card .body {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.advisor-card.placeholder {
+  background: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  transform: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-style: italic;
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 14, 'SOFT' 50;
+  font-size: 14px;
+  min-height: 200px;
+  padding: 24px;
+}
+
+/* ============================================================
+   15.  CHATBOT
+   ============================================================ */
+
+.gr-chatbot, .gr-chatbot .container, .gr-chatbot .wrap, .gr-chatbot .message-wrap {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 0;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 280px;
+  overflow-y: auto;
+}
+.gr-chatbot .message, .gr-chatbot .message-row, .gr-chatbot .message-content,
+.gr-chatbot .role-label, .gr-chatbot .bubble,
+.gr-chatbot .avatar, .gr-chatbot .prose, .gr-chatbot p {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 8px 0 !important;
+  font-family: var(--serif) !important;
+}
+.gr-chatbot .role-label {
+  font-family: var(--mono) !important;
+  font-size: 9px !important;
+  letter-spacing: 0.25em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  display: block !important;
+  margin: 12px 0 4px 0 !important;
+}
+.gr-chatbot .message-content, .gr-chatbot .prose, .gr-chatbot .message-content p {
+  font-family: var(--serif) !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  color: var(--paper) !important;
+  font-variation-settings: 'opsz' 18 !important;
+  font-weight: 350 !important;
+  white-space: pre-wrap !important;
+}
+.gr-chatbot .avatar, .gr-chatbot img { display: none !important; }
+
+.gr-chatbot + textarea, .gr-chatbot + .gr-textbox, .gr-chat-interface textarea {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--paper) !important;
+  font-family: var(--mono) !important;
+  font-size: 14px !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+
+.gradio-container .gr-chatbot [class*="message-buttons"],
+.gradio-container .gr-chatbot [class*="icon-button"],
+.gradio-container .gr-chatbot [class*="extra-feedback"],
+.gradio-container .gr-chatbot .copy,
+.gradio-container .gr-chatbot .like,
+.gradio-container .gr-chatbot .dislike,
+.gradio-container .gr-chatbot .edit,
+.gradio-container .gr-chatbot .retry,
+.gradio-container .gr-chatbot .undo,
+.gradio-container .gr-chatbot .panel {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   16.  ACCORDION
+   ============================================================ */
+
+.gradio-container .gr-accordion,
+.gradio-container .gr-accordion > div,
+.gradio-container .gr-accordion [class*="label-wrap"],
+.gradio-container .gr-accordion [class*="label-container"],
+.gradio-container .gr-accordion [class*="container"],
+.gradio-container .gr-accordion [class*="content-wrap"],
+.gradio-container .gr-accordion button,
+.gradio-container .gr-accordion summary {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 20px 0 0 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.gradio-container .gr-accordion button,
+.gradio-container .gr-accordion .label-wrap,
+.gradio-container .gr-accordion [class*="label-wrap"] {
+  font-family: var(--serif) !important;
+  font-size: 14px !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase !important;
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  font-variation-settings: 'opsz' 14, 'SOFT' 50 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 12px 0 !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  text-align: left !important;
+}
+
+.gradio-container .gr-accordion button:hover,
+.gradio-container .gr-accordion [class*="label-wrap"]:hover {
+  color: var(--paper) !important;
+}
+
+.gradio-container .gr-accordion .icon,
+.gradio-container .gr-accordion svg {
+  fill: var(--muted) !important;
+  color: var(--muted) !important;
+  width: 9px !important;
+  height: 9px !important;
+  flex: 0 0 9px !important;
+}
+
+.gradio-container .gr-accordion .content,
+.gradio-container .gr-accordion .content-wrap,
+.gradio-container .gr-accordion .padding,
+.gradio-container .gr-accordion [class*="content"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 16px 0 0 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+/* ============================================================
+   17b.  TABS + ANALYTICS POLISH
+   ============================================================ */
+
+.gradio-container [role="tablist"] {
+  gap: 10px !important;
+  border-bottom: 1px solid var(--line) !important;
+  margin: 24px 0 28px 0 !important;
+  padding-bottom: 6px !important;
+}
+
+.gradio-container [role="tab"] {
+  font-family: var(--mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.3em !important;
+  text-transform: uppercase !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+  box-shadow: none !important;
+}
+
+.gradio-container [role="tab"][aria-selected="true"] {
+  color: var(--paper) !important;
+  border-color: var(--red) !important;
+  background: rgba(232, 74, 31, 0.08) !important;
+}
+
+.gradio-container .gr-plot,
+.gradio-container .plot-container,
+.gradio-container .js-plotly-plot {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================
+   17.  TRAITS REVEAL
+   ============================================================ */
+
+.traits-reveal {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--paper);
+  padding: 8px 0;
+  margin: 0;
+  background: transparent;
+}
+.traits-reveal .tag {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  margin: 0 6px 6px 0;
+  font-size: 12px;
+  color: var(--paper-dim);
+  text-transform: lowercase;
+  font-family: var(--mono);
+}
+.traits-reveal .key {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: block;
+  margin: 18px 0 8px 0;
+  font-family: var(--mono);
+}
+.traits-reveal em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--paper);
+  font-variation-settings: 'opsz' 16, 'SOFT' 50;
+}
+
+/* ============================================================
+   18.  FOOTER + DIVIDERS
+   ============================================================ */
+
+.footer {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 80px 0 0 0;
+  padding: 20px 0 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  background: transparent;
+}
+.hairline {
+  height: 1px;
+  background: var(--line);
+  margin: 32px 0;
+  border: none;
+  padding: 0;
+}
+
+/* ============================================================
+    18b.  MIRROR CHAT — minimal dark-theme overrides only
+    Keep Gradio's default layout; just recolor for dark mode.
+    ============================================================ */
+
+.session-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--paper);
+  padding: 0;
+  margin: 0;
+}
+
+/* chatbot container — dark bg, no rounded corners */
+.mirror-chat {
+  background: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+}
+
+/* message text color */
+.mirror-chat .message {
+  color: var(--paper) !important;
+}
+
+/* hide avatars and action buttons */
+.mirror-chat .avatar,
+.mirror-chat [class*="avatar"],
+.mirror-chat .icon-button,
+.mirror-chat [class*="icon-button"],
+.mirror-chat [class*="feedback"],
+.mirror-chat [class*="like"],
+.mirror-chat [class*="dislike"] {
+  display: none !important;
+}
+
+/* scrollbar */
+.mirror-chat::-webkit-scrollbar { width: 4px; }
+.mirror-chat::-webkit-scrollbar-track { background: transparent; }
+.mirror-chat::-webkit-scrollbar-thumb { background: var(--line); }
+
+/* ---- traits panel above chat ---- */
+.mirror-traits-panel {
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+}
+
+/* ---- mirror message input — compact single line, same height as send button ---- */
+.mirror-msg-input textarea,
+.mirror-msg-input input[type="text"] {
+  min-height: 0 !important;
+  height: 42px !important;
+  padding: 12px 0 !important;
+  resize: none !important;
+  line-height: 1 !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* override the .line-input.block textarea rule */
+.mirror-msg-input.block textarea {
+  min-height: 0 !important;
+  height: 42px !important;
+}
+
+/* ---- mirror send button — cyan ---- */
+.mirror-send-btn {
+  background: var(--cyan) !important;
+  background-color: var(--cyan) !important;
+  border: 1px solid var(--cyan) !important;
+  color: var(--ink) !important;
+  font-family: var(--mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.3em !important;
+  text-transform: uppercase !important;
+  padding: 12px 20px !important;
+  border-radius: 0 !important;
+  min-width: 80px !important;
+  transition: all 200ms ease !important;
+}
+.mirror-send-btn:hover {
+  background: var(--paper) !important;
+  background-color: var(--paper) !important;
+  border-color: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* ============================================================
+   19.  RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .gradio-container, .gradio-container-6-15-2 { padding: 24px 24px 48px !important; }
+  .brand { font-size: 28px; }
+  .gradio-container .topbar-row { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .gradio-container .ms-nav { flex-direction: row; align-items: baseline; }
+  .gradio-container .voices-row,
+  .gradio-container .results-row,
+  .gradio-container .controls-row,
+  .gradio-container .persona-row,
+  .gradio-container .slider-row,
+  .gradio-container .advanced-stack,
+  .gradio-container .mirror-split { flex-direction: column !important; }
+  .gradio-container .debate-stack,
+  .gradio-container .advanced-stack { gap: 16px !important; }
+  .debate-round-grid { grid-template-columns: 1fr !important; }
+  .debate-turn { padding-left: 16px !important; }
+  .result-card { padding-left: 16px; }
+}

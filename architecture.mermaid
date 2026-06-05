@@ -1,0 +1,61 @@
+flowchart TD
+    A[User in Hugging Face Space] --> B[Gradio UI]
+    B --> C{Mode चयन / Mode Switch}
+
+    C --> D[Debate Mode]
+    C --> E[Mirror Mode]
+
+    D --> D1[Topic Input]
+    D1 --> D2[Persona Selectors]
+    D2 --> D3[Slider Controls]
+    D3 --> D4[Prompt Builder]
+    D4 --> D5[Modal Inference API]
+    D5 --> D6[For Response]
+    D5 --> D7[Against Response]
+    D7 --> D8[Judge Agent]
+    D8 --> D9[Side-by-side Output]
+    D9 --> D10[Session Logs]
+
+    E --> E1[3 Sentence Self-Description]
+    E1 --> E2[Trait Extraction]
+    E2 --> E3[Inversion Engine]
+    E3 --> E4[Alter Ego Prompt]
+    E4 --> E5[Modal Inference API]
+    E5 --> E6[Alter Ego Reply]
+    E6 --> E7[Bad Advisor Toggle]
+    E7 --> E8[Bad Advisor Prompt]
+    E8 --> E9[Modal Inference API]
+    E9 --> E10[Mirror Output]
+    E10 --> E11[Session Logs]
+
+    D10 --> F[Analytics Jobs]
+    E11 --> F
+    F --> F1[Plotly Charts]
+    F1 --> F2[Insights Panel]
+
+    G[Codex] --> H[Code Generation]
+    G --> I[Tests]
+    G --> J[Docs / README]
+    H --> K[Repo]
+    I --> K
+    J --> K
+
+    L[Modal] --> M[GPU Inference]
+    L --> N[Optional LoRA Fine-tuning]
+    L --> O[CPU Batch Analytics]
+
+    P[Hugging Face Credits] --> Q[Space Hardware Upgrade]
+    P --> R[Public Demo Hosting]
+
+    K --> B
+    M --> D4
+    M --> E4
+    M --> E8
+    Q --> B
+    R --> B
+
+    style D fill:#eef,stroke:#446,stroke-width:1px
+    style E fill:#efe,stroke:#464,stroke-width:1px
+    style G fill:#ffe,stroke:#aa4,stroke-width:1px
+    style L fill:#fef,stroke:#a4a,stroke-width:1px
+    style P fill:#eef7ff,stroke:#48a,stroke-width:1px

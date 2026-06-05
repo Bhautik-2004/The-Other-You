@@ -1,0 +1,59 @@
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant UI as Hugging Face Space / Gradio UI
+    participant Orchestrator as Python Orchestrator
+    participant Prompt as Prompt Builder
+    participant Modal as Modal LLM Endpoint
+    participant Store as Session Log / Analytics
+
+    User->>UI: Open app and choose mode
+    UI->>Orchestrator: Send mode + inputs
+
+    alt Debate Mode
+        Orchestrator->>Prompt: Build For/Against prompts
+        Prompt-->>Orchestrator: Persona-specific prompt payloads
+
+        par Parallel generation
+            Orchestrator->>Modal: Generate For response
+            Orchestrator->>Modal: Generate Against response
+        end
+
+        Modal-->>Orchestrator: For response
+        Modal-->>Orchestrator: Against response
+
+        opt Judge summary
+            Orchestrator->>Prompt: Build judge prompt
+            Prompt-->>Orchestrator: Judge payload
+            Orchestrator->>Modal: Generate judge summary
+            Modal-->>Orchestrator: Judge response
+        end
+
+        Orchestrator->>Store: Log topic, personas, outputs, latency
+        Orchestrator-->>UI: Render side-by-side debate
+        UI-->>User: Show debate result
+
+    else Mirror Mode
+        Orchestrator->>Prompt: Build trait extraction prompt
+        Prompt-->>Orchestrator: Extraction payload
+        Orchestrator->>Modal: Extract traits
+        Modal-->>Orchestrator: Trait JSON
+
+        Orchestrator->>Orchestrator: Invert traits
+        Orchestrator->>Prompt: Build alter-ego prompt
+        Prompt-->>Orchestrator: Alter-ego payload
+        Orchestrator->>Modal: Generate alter-ego reply
+        Modal-->>Orchestrator: Alter-ego response
+
+        opt Bad Advisor enabled
+            Orchestrator->>Prompt: Build bad-advisor prompt
+            Prompt-->>Orchestrator: Advisor payload
+            Orchestrator->>Modal: Generate bad-advisor reply
+            Modal-->>Orchestrator: Advisor response
+        end
+
+        Orchestrator->>Store: Log traits, inversion depth, outputs
+        Orchestrator-->>UI: Render mirror output
+        UI-->>User: Show alter ego and advisor
+    end
