@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import random
 
 import gradio as gr
 
@@ -11,6 +12,7 @@ from modes.debate import run_debate, run_debate_streaming
 from modes.mirror import end_mirror_session, send_mirror_message, start_mirror_session, toggle_mirror_advisor
 from models.client import ModelClient
 from models.schemas import DebateResult, DebateTurn, MirrorResult, MirrorSession, Trait
+from prompt_samples import DEBATE_TOPICS, MIRROR_DESCRIPTIONS
 
 
 def render_result_card(label: str, who: str, body: str, variant: str = "for") -> str:
@@ -145,6 +147,11 @@ def build_app() -> gr.Blocks:
                         lines=2,
                         elem_classes=["line-input", "debate-topic"],
                     )
+                    random_topic_btn = gr.Button("random topic", elem_id="random-debate-btn")
+                    random_topic_btn.click(
+                        fn=lambda: random.choice(DEBATE_TOPICS),
+                        outputs=topic,
+                    )
 
                     with gr.Row(elem_classes=["persona-row"]):
                         with gr.Column(elem_classes=["persona-col"]):
@@ -165,7 +172,6 @@ def build_app() -> gr.Blocks:
                         max_rounds = gr.Slider(1, 10, value=5, step=1, label="max rounds")
                         aggression = gr.Slider(1, 10, value=6, step=1, label="aggression")
                         rigor = gr.Slider(1, 10, value=7, step=1, label="rigor")
-                        length = gr.Slider(80, 260, value=80, step=10, label="length")
                         judge_enabled = gr.Checkbox(value=True, label="include neutral summary", elem_classes=["judge-toggle"])
 
                 debate_button = gr.Button("launch debate", elem_id="debate-btn")
@@ -173,7 +179,7 @@ def build_app() -> gr.Blocks:
                 transcript_output = gr.HTML('<div class="debate-transcript empty"><div class="card-body placeholder">The debate transcript will appear here.</div></div>')
                 judge_output = gr.HTML(render_result_card("judge", "waiting", "The neutral summary will appear here.", "mirror"))
 
-                def _run_debate_stream(topic, for_persona, against_persona, max_rounds, aggression, rigor, length, judge_enabled):
+                def _run_debate_stream(topic, for_persona, against_persona, max_rounds, aggression, rigor, judge_enabled):
                     if not topic or not topic.strip():
                         yield (
                             '<div class="debate-transcript empty"><div class="card-body placeholder">Enter a topic to start the debate.</div></div>',
@@ -188,7 +194,6 @@ def build_app() -> gr.Blocks:
                         max_rounds=int(max_rounds),
                         aggression=int(aggression),
                         rigor=int(rigor),
-                        length=int(length),
                         summary_enabled=bool(judge_enabled),
                         client=client,
                     ):
@@ -197,7 +202,7 @@ def build_app() -> gr.Blocks:
 
                 debate_button.click(
                     fn=_run_debate_stream,
-                    inputs=[topic, for_persona, against_persona, max_rounds, aggression, rigor, length, judge_enabled],
+                    inputs=[topic, for_persona, against_persona, max_rounds, aggression, rigor, judge_enabled],
                     outputs=[transcript_output, judge_output],
                 )
 
@@ -222,6 +227,11 @@ def build_app() -> gr.Blocks:
                         placeholder="I tend to overthink decisions. I value honesty but avoid conflict...",
                         lines=3,
                         elem_classes=["line-input", "debate-topic"],
+                    )
+                    random_mirror_btn = gr.Button("random description", elem_id="random-mirror-btn")
+                    random_mirror_btn.click(
+                        fn=lambda: random.choice(MIRROR_DESCRIPTIONS),
+                        outputs=mirror_setup_input,
                     )
                     with gr.Accordion("session tweaks", open=False):
                         with gr.Column(elem_classes=["advanced-stack"]):

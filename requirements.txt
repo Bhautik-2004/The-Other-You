@@ -5,3 +5,5 @@ pandas
 plotly
 httpx
 numpy
+python-dotenv
+pytest

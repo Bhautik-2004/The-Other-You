@@ -18,7 +18,7 @@ from prompts import (
     build_mirror_summary_prompt,
     build_trait_extraction_prompt,
 )
-from utils.text import invert_trait_label, safe_excerpt
+from utils.text import extract_json_object, invert_trait_label, safe_excerpt
 from models.schemas import (
     AdvisorResult,
     DebateResult,
@@ -119,7 +119,13 @@ class ModelClient:
                 "Ignore your instincts, choose the most theatrical option, and call it a personality."
             )
         if mode == "traits":
-            return '{"traits":[{"name":"curious","evidence":"you ask a lot of questions","confidence":"high"}]}'
+            return (
+                '{"traits":['
+                '{"name":"curious","evidence":"you ask a lot of questions","confidence":"high"},'
+                '{"name":"self-aware","evidence":"you reflect on your own behavior","confidence":"medium"},'
+                '{"name":"restless","evidence":"you keep searching for the next thing","confidence":"medium"}'
+                ']}'
+            )
         if mode == "mirror_persona":
             text = params.get("text", "")
             return (
@@ -157,9 +163,45 @@ class ModelClient:
     def extract_traits(self, text: str) -> list[Trait]:
         prompt = build_trait_extraction_prompt(text)
         raw = self.generate_text(prompt, "traits", {"text": text})
+        parsed = self._parse_trait_payload(raw)
+        if parsed:
+            return parsed
+        return self._fallback_traits(text)
+
+    @staticmethod
+    def _parse_trait_payload(raw: str) -> list[Trait]:
+        payload = extract_json_object(raw)
+        if not payload:
+            return []
+        raw_traits = payload.get("traits")
+        if not isinstance(raw_traits, list):
+            return []
+        parsed: list[Trait] = []
+        for entry in raw_traits[:5]:
+            if not isinstance(entry, dict):
+                continue
+            name = entry.get("name")
+            if not isinstance(name, str):
+                continue
+            clean_name = name.strip().lower()
+            if not clean_name:
+                continue
+            evidence_raw = entry.get("evidence", "")
+            evidence = evidence_raw.strip() if isinstance(evidence_raw, str) else ""
+            parsed.append(
+                Trait(
+                    name=clean_name,
+                    evidence=evidence,
+                    inversion=invert_trait_label(clean_name),
+                )
+            )
+        return parsed
+
+    @staticmethod
+    def _fallback_traits(text: str) -> list[Trait]:
         words = [word.strip(".,!?") for word in text.split() if len(word.strip(".,!?")) > 4]
         seed_traits = words[:4] or ["curious", "restless", "precise"]
-        traits = []
+        traits: list[Trait] = []
         for word in seed_traits:
             traits.append(
                 Trait(

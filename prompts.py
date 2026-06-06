@@ -3,7 +3,7 @@ from __future__ import annotations
 from textwrap import dedent
 
 
-def build_debate_for_prompt(topic: str, persona: str, aggression: int, rigor: int, length: int) -> str:
+def build_debate_for_prompt(topic: str, persona: str, aggression: int, rigor: int, length: int = 80) -> str:
     return f"""{persona} argues FOR: {topic}
 
 Use simple everyday words. Keep it short.
@@ -14,7 +14,7 @@ Cities have way better jobs. You can find any doctor or school you need. Everyth
 Your turn:"""
 
 
-def build_debate_against_prompt(topic: str, persona: str, aggression: int, rigor: int, length: int) -> str:
+def build_debate_against_prompt(topic: str, persona: str, aggression: int, rigor: int, length: int = 80) -> str:
     return f"""{persona} argues AGAINST: {topic}
 
 Use simple everyday words. Keep it short.
@@ -33,7 +33,7 @@ def build_debate_turn_prompt(
     max_rounds: int,
     aggression: int,
     rigor: int,
-    length: int,
+    length: int = 80,
     previous_opponent_text: str | None = None,
     previous_own_text: str | None = None,
 ) -> str:
@@ -67,8 +67,23 @@ Your summary:"""
 def build_trait_extraction_prompt(text: str) -> str:
     return dedent(
         f"""
-        Extract 3-5 latent traits from the following self-description.
-        Return JSON with keys: traits, evidence, confidence.
+        Extract 3-5 latent personality traits from the following self-description.
+
+        Return ONLY a JSON object, with no markdown fences and no extra commentary.
+        Use this exact schema:
+        {{
+          "traits": [
+            {{"name": "<one or two words>", "evidence": "<short quote or paraphrase from the text>", "confidence": "low" | "medium" | "high"}}
+          ]
+        }}
+
+        Rules:
+        - Provide 3 to 5 traits total.
+        - Each "name" must be one or two lowercase words.
+        - Each "evidence" must be a short quote or paraphrase actually present in the text.
+        - Skip a trait if you cannot find supporting evidence in the text.
+        - "confidence" reflects how strongly the text supports the trait.
+
         Text:
         {text}
         """

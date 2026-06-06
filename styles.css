@@ -972,12 +972,14 @@ button:hover, .gr-button:hover {
 
 /* PRIMARY BUTTONS (DEBATE, MEET THE OTHER YOU) — full width.
    In Gradio 6, elem_id is applied directly to the <button>. */
-#debate-btn, #mirror-btn,
+#debate-btn, #mirror-btn, #random-debate-btn, #random-mirror-btn,
 .gradio-container #debate-btn,
-.gradio-container #mirror-btn {
-  background: var(--red) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--red) !important;
+.gradio-container #mirror-btn,
+.gradio-container #random-debate-btn,
+.gradio-container #random-mirror-btn {
+  background: var(--button-primary-background-fill) !important;
+  color: var(--button-primary-text-color) !important;
+  border: 1px solid var(--button-primary-border-color) !important;
   border-radius: 0 !important;
   font-family: var(--mono) !important;
   font-size: 11px !important;
@@ -998,25 +1000,14 @@ button:hover, .gr-button:hover {
   box-shadow: none !important;
   outline: none !important;
 }
-#debate-btn:hover, #mirror-btn:hover,
+#debate-btn:hover, #mirror-btn:hover, #random-debate-btn:hover, #random-mirror-btn:hover,
 .gradio-container #debate-btn:hover,
-.gradio-container #mirror-btn:hover {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border-color: var(--paper) !important;
-}
-
-body[data-mode="mirror"] #debate-btn,
-body[data-mode="mirror"] #mirror-btn {
-  background: var(--cyan) !important;
-  color: var(--ink) !important;
-  border-color: var(--cyan) !important;
-}
-body[data-mode="mirror"] #debate-btn:hover,
-body[data-mode="mirror"] #mirror-btn:hover {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border-color: var(--paper) !important;
+.gradio-container #mirror-btn:hover,
+.gradio-container #random-debate-btn:hover,
+.gradio-container #random-mirror-btn:hover {
+  background: var(--button-primary-background-fill-hover) !important;
+  color: var(--button-primary-text-color-hover, var(--ink)) !important;
+  border-color: var(--button-primary-background-fill-hover) !important;
 }
 
 /* ============================================================
@@ -1047,22 +1038,6 @@ html body[data-mode="mirror"] .gradio-container [role="tab"][aria-selected="true
   color: var(--paper) !important;
   border-color: var(--cyan) !important;
   background: rgba(62, 193, 201, 0.08) !important;
-}
-
-/* 4. Primary buttons (#debate-btn / #mirror-btn) */
-html body[data-mode="mirror"] #debate-btn,
-html body[data-mode="mirror"] #mirror-btn {
-  background: var(--cyan) !important;
-  background-color: var(--cyan) !important;
-  border-color: var(--cyan) !important;
-  color: var(--ink) !important;
-}
-html body[data-mode="mirror"] #debate-btn:hover,
-html body[data-mode="mirror"] #mirror-btn:hover {
-  background: var(--paper) !important;
-  background-color: var(--paper) !important;
-  border-color: var(--paper) !important;
-  color: var(--ink) !important;
 }
 
 /* 5. Dropdown selected item text */
